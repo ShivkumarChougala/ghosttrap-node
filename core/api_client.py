@@ -48,6 +48,11 @@ def create_session_api(session: dict):
         if hasattr(session["start_time"], "isoformat")
         else session["start_time"],
         "ai_calls": session.get("ai_calls", 0),
+
+        "sensor_id": os.getenv("SENSOR_ID", "unknown-sensor"),
+        "sensor_country": os.getenv("SENSOR_COUNTRY", "Unknown"),
+        "sensor_region": os.getenv("SENSOR_REGION", "Unknown"),
+        "sensor_provider": os.getenv("SENSOR_PROVIDER", "Unknown"),
     })
 
 
