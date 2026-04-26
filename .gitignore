@@ -1,19 +1,10 @@
-*.key
-*.pem
-
-# Logs
-*.log
-logs/
-
-# Python
+.env
+*.env
+venv/
 __pycache__/
 *.pyc
-*.pyo
-.env
-venv/
-
-# OS
+*.log
+server.key
+*.pem
+*.sqlite
 .DS_Store
-
-dashboard/node_modules/
-dashboard/dist/
