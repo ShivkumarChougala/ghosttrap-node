@@ -257,14 +257,18 @@ def handle_command(command, session):
         _log_recon(session, command)
         return "ubuntu-server"
 
-    elif base_cmd.endswith("uname"):
+    elif "uname" in base_cmd:
         _log_recon(session, command)
 
-        if "-s" in parts and "-v" in parts and "-n" in parts and "-r" in parts and "-m" in parts:
-            return "Linux #53-Ubuntu SMP PREEMPT_DYNAMIC ubuntu-server 6.8.0-52-generic x86_64"
+        # Handles bot fingerprint commands like:
+        # /bin/./uname -s -v -n -r -m
+        # /bin/uname -s -v -n -r -m
+        # uname -s -v -n -r -m
+        if all(flag in parts for flag in ["-s", "-v", "-n", "-r", "-m"]):
+            return "Linux ubuntu-server 6.8.0-110-generic #110-Ubuntu SMP PREEMPT_DYNAMIC Thu Mar 19 15:09:20 UTC 2026 x86_64"
 
         if "-a" in parts:
-            return "Linux ubuntu-server 6.8.0-52-generic #53-Ubuntu SMP PREEMPT_DYNAMIC x86_64 x86_64 x86_64 GNU/Linux"
+            return "Linux ubuntu-server 6.8.0-110-generic #110-Ubuntu SMP PREEMPT_DYNAMIC Thu Mar 19 15:09:20 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux"
 
         return "Linux"
 
